@@ -1,0 +1,49 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build-encrypt-decrypt",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-g",
+                "-I", "${workspaceFolder}",
+                "-I", "${workspaceFolder}/src/app/encryptDecrypt",
+                "-I", "${workspaceFolder}/src/app/fileHandling",
+                "-I", "${workspaceFolder}/src/app/processes",
+                "${workspaceFolder}/main.cpp",
+                "${workspaceFolder}/src/app/processes/ProcessManagement.cpp",
+                "${workspaceFolder}/src/app/fileHandling/IO.cpp",
+                "${workspaceFolder}/src/app/fileHandling/ReadEnv.cpp",
+                "${workspaceFolder}/src/app/encryptDecrypt/Cryption.cpp",
+                "-o", "${workspaceFolder}/encrypt_decrypt.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc"
+        },
+
+        {
+            "label": "build-cryption-only",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-g",
+                "-I", "${workspaceFolder}",
+                "-I", "${workspaceFolder}/src/app/encryptDecrypt",
+                "-I", "${workspaceFolder}/src/app/fileHandling",
+                "-I", "${workspaceFolder}/src/app/processes",
+                "${workspaceFolder}/src/app/encryptDecrypt/CryptionMain.cpp",
+                "${workspaceFolder}/src/app/encryptDecrypt/Cryption.cpp",
+                "${workspaceFolder}/src/app/fileHandling/IO.cpp",
+                "${workspaceFolder}/src/app/fileHandling/ReadEnv.cpp",
+                "-o", "${workspaceFolder}/cryption.exe"
+            ],
+            "problemMatcher": "$gcc"
+        }
+    ]
+}
